@@ -32,7 +32,9 @@ export default function MagneticButton({
       const button = buttonRef.current;
       if (!button) return;
 
-      const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+      const canHover = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+      );
 
       if (!canHover.matches) return;
 
@@ -46,20 +48,21 @@ export default function MagneticButton({
         ease: "power3.out",
       });
 
-      const handleMove = (event: PointerEvent) => {
+      const handleMove: EventListener = (event) => {
+        const pointerEvent = event as globalThis.PointerEvent;
         const rect = button.getBoundingClientRect();
 
         const centerX = rect.left + rect.width / 2;
         const centerY = rect.top + rect.height / 2;
 
-        const moveX = (event.clientX - centerX) * strength;
-        const moveY = (event.clientY - centerY) * strength;
+        const moveX = (pointerEvent.clientX - centerX) * strength;
+        const moveY = (pointerEvent.clientY - centerY) * strength;
 
         xTo(moveX);
         yTo(moveY);
       };
 
-      const handleLeave = () => {
+      const handleLeave: EventListener = () => {
         xTo(0);
         yTo(0);
       };

@@ -183,10 +183,11 @@ function PageTransitionContent({ children }: ProviderProps) {
   );
 }
 
+
 // Provider with Suspense boundary
 export function PageTransitionProvider({ children }: ProviderProps) {
   return (
-    <Suspense fallback={<>{children}</>}>
+    <Suspense fallback={null}>
       <PageTransitionContent>
         {children}
       </PageTransitionContent>
