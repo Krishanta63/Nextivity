@@ -137,7 +137,7 @@ useGSAP(
 
         <div className="footer-middle">
           <div className="footer-brand footer-reveal">
-            STUDIO<span>.</span>
+            NEXTIVITY<span>.</span>
           </div>
 
           <div className="footer-column footer-reveal">
@@ -173,8 +173,8 @@ useGSAP(
           <div className="footer-column footer-reveal">
             <p className="footer-column-title">GET IN TOUCH</p>
 
-            <a href="mailto:hello@STUDIO..com">
-              hello@STUDIO..com
+            <a href="mailto:nextivityhub@gmail.com">
+              nextivityhub@gmail.com
               <ArrowUpRight size={14} />
             </a>
 
@@ -183,7 +183,7 @@ useGSAP(
         </div>
 
         <div className="footer-bottom footer-reveal">
-          <p>© {new Date().getFullYear()} STUDIO. ALL RIGHTS RESERVED.</p>
+          <p>© {new Date().getFullYear()} NEXTIVITY. ALL RIGHTS RESERVED.</p>
 
           <p>DESIGNED WITH INTENTION. BUILT FOR IMPACT.</p>
 

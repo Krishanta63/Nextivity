@@ -12,121 +12,58 @@ export type Project = {
   services: string[];
   challenge: string;
   solution: string;
+  liveUrl: string;
 };
 
 export const projects: Project[] = [
   {
     number: "01",
-    slug: "nova-commerce",
-    title: "NOVA COMMERCE",
-    category: "E-COMMERCE / WEB DEVELOPMENT",
+    slug: "hamalbazar",
+    title: "HAMALBAZAR",
+    category: "E-COMMERCE / FULL STACK DEVELOPMENT",
     description:
-      "A modern digital shopping experience built around simplicity, speed and conversion.",
+      "An online grocery shopping platform bringing authentic Nepali and South Asian products to customers across Malta.",
     year: "2026",
     image:
-      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1400",
+      "https://images.unsplash.com/photo-1542838132-92c53300491e?w=1400",
     color: "#D5E7D2",
     overview:
-      "NOVA COMMERCE is a concept for a modern e-commerce experience. The goal is to make online shopping feel effortless through a clean interface, thoughtful product presentation and a streamlined customer journey.",
-    services: ["Web Development", "UI/UX Design", "E-Commerce"],
+      "HamalBazar is an e-commerce platform designed to make Nepali and South Asian groceries accessible to customers across Malta and Gozo. The platform provides product discovery, shopping cart, customer accounts and an online ordering experience.",
+    services: [
+      "Frontend Development",
+      "E-Commerce Development",
+      "UI/UX Implementation",
+      "Full Stack Development",
+    ],
     challenge:
-      "Create a shopping experience that feels visually engaging while keeping product discovery and checkout simple.",
+      "Build a convenient online grocery shopping experience that makes product discovery, ordering and customer account management simple.",
     solution:
-      "We explored a minimal visual system, clear product hierarchy and a responsive interface designed around an intuitive shopping journey.",
+      "Developed an e-commerce experience with organized product categories, featured products, promotional offers and a streamlined shopping journey.",
+    liveUrl: "https://hamalbazar.com",
   },
   {
     number: "02",
-    slug: "architect-studio",
-    title: "ARCHITECT STUDIO",
-    category: "BRANDING / UI UX DESIGN",
+    slug: "gulf-empire",
+    title: "GULF EMPIRE",
+    category: "CORPORATE WEBSITE / WEB DEVELOPMENT",
     description:
-      "A refined digital identity and portfolio experience for a contemporary architecture studio.",
-    year: "2026",
-    image:
-      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1400",
-    color: "#D6C8B5",
-    overview:
-      "ARCHITECT STUDIO is a concept portfolio for a contemporary architecture practice, built to let its spaces, materials and visual identity take center stage.",
-    services: ["Branding", "UI/UX Design", "Web Design"],
-    challenge:
-      "Present architectural work in a way that feels premium, restrained and visually immersive.",
-    solution:
-      "A typography-led layout, generous spacing and large architectural imagery create a calm digital gallery.",
-  },
-  {
-    number: "03",
-    slug: "pulse-fitness",
-    title: "PULSE FITNESS",
-    category: "MOBILE APP / UI UX",
-    description:
-      "An energetic mobile-first fitness experience designed to make everyday movement engaging.",
-    year: "2026",
-    image:
-      "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1400",
-    color: "#B8C8D8",
-    overview:
-      "PULSE FITNESS is a mobile fitness app concept focused on helping people build consistent, enjoyable movement habits.",
-    services: ["Mobile App Design", "UI/UX Design", "Prototyping"],
-    challenge:
-      "Make fitness information easy to understand and daily progress motivating.",
-    solution:
-      "A focused mobile interface brings workouts, activity progress and personal goals into one accessible experience.",
-  },
-  {
-    number: "04",
-    slug: "form-and-function",
-    title: "FORM & FUNCTION",
-    category: "WEB APPLICATION / DEVELOPMENT",
-    description:
-      "A streamlined digital workspace concept for managing creative projects and teams.",
+      "A professional manpower recruitment platform connecting skilled professionals with employment opportunities across the Middle East.",
     year: "2026",
     image:
       "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1400",
-    color: "#D8D0BE",
+    color: "#D6C8B5",
     overview:
-      "FORM & FUNCTION explores a digital workspace where creative teams can organize projects, collaborate and keep their work moving.",
-    services: ["Web Application", "UI/UX Design", "Development"],
+      "Gulf Empire is a manpower recruitment and supply platform designed to connect skilled workers with companies across Kuwait, UAE, Saudi Arabia and Qatar. The website presents recruitment services, job opportunities and company information through a professional digital experience.",
+    services: [
+      "Frontend Development",
+      "UI/UX Implementation",
+      "Admin Dashboard",
+      "Web Application Development",
+    ],
     challenge:
-      "Bring project information and team workflows together without overwhelming the user.",
+      "Create a professional recruitment platform that serves both employers and job seekers while making services and employment opportunities easy to access.",
     solution:
-      "A structured dashboard concept uses clear navigation, useful visual hierarchy and focused workspace views.",
-  },
-  {
-    number: "05",
-    slug: "mono-identity",
-    title: "MONO IDENTITY",
-    category: "GRAPHIC DESIGN / BRANDING",
-    description:
-      "A bold visual identity system exploring typography, composition and brand expression.",
-    year: "2026",
-    image:
-      "https://images.unsplash.com/photo-1634942536790-2536c0d6ee36?w=1400",
-    color: "#C9D5C1",
-    overview:
-      "MONO IDENTITY is a branding concept exploring how typography, graphic composition and a consistent visual language can shape a memorable identity.",
-    services: ["Brand Identity", "Graphic Design", "Art Direction"],
-    challenge:
-      "Develop a distinctive visual language that remains recognizable across different formats.",
-    solution:
-      "A bold typographic system and flexible graphic elements form the foundation of the identity.",
-  },
-  {
-    number: "06",
-    slug: "motion-lab",
-    title: "MOTION LAB",
-    category: "MOTION GRAPHICS / CREATIVE",
-    description:
-      "A visual storytelling concept combining movement, digital art and experimental animation.",
-    year: "2026",
-    image:
-      "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1400",
-    color: "#C6C4E1",
-    overview:
-      "MOTION LAB is an experimental creative concept exploring movement, digital imagery and motion-led storytelling.",
-    services: ["Motion Graphics", "Creative Direction", "Digital Art"],
-    challenge:
-      "Create a visual experience that communicates through movement while maintaining a clear creative direction.",
-    solution:
-      "A playful visual system combines bold compositions, expressive imagery and motion-led storytelling.",
+      "Built a responsive corporate website with dedicated service sections, recruitment information, job listings and a structured interface for different user needs.",
+    liveUrl: "https://manpower-project-iota.vercel.app/",
   },
 ];

@@ -15,7 +15,7 @@ import {
   SiGreensock,
 } from "react-icons/si";
 import { Exo_2 } from "next/font/google";
-// import PreLoader from "@/components/layout/PreLoader";
+import PreLoader from "@/components/layout/PreLoader";
 import CustomCursor from "@/components/ui/CustomCursor";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import Navbar from "@/components/layout/Navbar";
@@ -40,7 +40,7 @@ const BRAND = "Your Studio";
 const HEADLINE_1 = "Building";
 const HEADLINE_2 = "The Future Of";
 const WORD_START = "Creat"; // + "ivity"
-const BRAND_PREFIX = "Next"; // "Creat" turns into this -> "Next ivity" (e.g. "Jext")
+const BRAND_PREFIX = "Next"; // "Creat" turns into this -> "Next ivity"
 const WORD_END = "Students"; // second word swap, then it zooms to fill the screen
 const PIN_LENGTH = "+=1000%"; // scroll distance of the whole effect (bigger = slower)
 
@@ -54,7 +54,7 @@ const LOGOS: { name: string; Icon: IconType; color: string }[] = [
   { name: "Flutter", Icon: SiFlutter, color: "#47C5FB" },
   { name: "Figma", Icon: SiFigma, color: "#F24E1E" },
   { name: "Blender", Icon: SiBlender, color: "#F5792A" },
-  { name: "GSAP", Icon: SiGreensock, color: "#88CE02" },
+  // { name: "GSAP", Icon: SiGreensock, color: "#88CE02" },
 ];
 
 const reduced = () =>
@@ -69,49 +69,49 @@ export default function Home() {
   /* ------------------------------------------------------------------
    * 1. Loader counter -> wipe up -> hero intro
    * ------------------------------------------------------------------ */
-  useGSAP(
-    () => {
-      const loader = loaderRef.current;
-      if (!loader) return;
+  // useGSAP(
+  //   () => {
+  //     const loader = loaderRef.current;
+  //     if (!loader) return;
 
-      if (reduced()) {
-        gsap.set(loader, { display: "none" });
-        return;
-      }
+  //     if (reduced()) {
+  //       gsap.set(loader, { display: "none" });
+  //       return;
+  //     }
 
-      const intro = gsap.timeline({ paused: true, defaults: { ease: "power4.out" } });
-      intro
-        .from(".nav-item", { y: -20, opacity: 0, duration: 1, stagger: 0.1 })
-        .from(
-          ".hero-reveal",
-          { yPercent: 110, duration: 1.3, stagger: 0.14 },
-          "-=0.7"
-        )
-        .from(
-          ".card-intro",
-          { y: 140, opacity: 0, scale: 0.86, duration: 1.6, ease: "power4.out" },
-          "-=0.9"
-        )
-        .from(".chev-wrap", { opacity: 0, y: -10, duration: 0.8 }, "-=0.6");
+  //     const intro = gsap.timeline({ paused: true, defaults: { ease: "power4.out" } });
+  //     intro
+  //       .from(".nav-item", { y: -20, opacity: 0, duration: 1, stagger: 0.1 })
+  //       .from(
+  //         ".hero-reveal",
+  //         { yPercent: 110, duration: 1.3, stagger: 0.14 },
+  //         "-=0.7"
+  //       )
+  //       .from(
+  //         ".card-intro",
+  //         { y: 140, opacity: 0, scale: 0.86, duration: 1.6, ease: "power4.out" },
+  //         "-=0.9"
+  //       )
+  //       .from(".chev-wrap", { opacity: 0, y: -10, duration: 0.8 }, "-=0.6");
 
-      const count = { v: 0 };
-      gsap
-        .timeline()
-        .to(count, {
-          v: 100,
-          duration: 2.2,
-          ease: "power2.inOut",
-          onUpdate: () => {
-            if (counterRef.current) counterRef.current.textContent = String(Math.round(count.v));
-          },
-        })
-        .to(".loader-meta", { opacity: 0, duration: 0.3 })
-        .to(loader, { yPercent: -100, duration: 1, ease: "power4.inOut" })
-        .add(() => intro.play(), "-=0.5")
-        .set(loader, { display: "none" });
-    },
-    { scope: container }
-  );
+  //     const count = { v: 0 };
+  //     gsap
+  //       .timeline()
+  //       .to(count, {
+  //         v: 100,
+  //         duration: 2.2,
+  //         ease: "power2.inOut",
+  //         onUpdate: () => {
+  //           if (counterRef.current) counterRef.current.textContent = String(Math.round(count.v));
+  //         },
+  //       })
+  //       .to(".loader-meta", { opacity: 0, duration: 0.3 })
+  //       .to(loader, { yPercent: -100, duration: 1, ease: "power4.inOut" })
+  //       .add(() => intro.play(), "-=0.5")
+  //       .set(loader, { display: "none" });
+  //   },
+  //   { scope: container }
+  // );
 
   /* ------------------------------------------------------------------
    * 2. Ambient motion + the pinned scroll sequence
@@ -323,7 +323,7 @@ export default function Home() {
       <CustomCursor />
 
       {/* LOADER */}
-      <div
+      {/* <div
         ref={loaderRef}
         className="fixed inset-0 z-[100] flex flex-col justify-between bg-black p-6 md:p-10"
       >
@@ -337,8 +337,8 @@ export default function Home() {
           </span>
           <span className="loader-meta g-full pb-2 text-3xl font-light md:text-5xl">%</span>
         </div>
-      </div>
-      {/* <PreLoader /> */}
+      </div> */}
+      <PreLoader />
       {/* HEADER */}
       <Navbar />
 

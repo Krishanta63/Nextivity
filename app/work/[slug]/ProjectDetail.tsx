@@ -100,7 +100,7 @@ export default function ProjectDetail({ project }: Props) {
           </Link>
 
           <span className="detail-back text-xs font-bold tracking-tight">
-            STUDIO<span className="text-[#E62929]">.</span>
+            NEXTIVITY<span className="text-[#E62929]">.</span>
           </span>
         </div>
       </div>

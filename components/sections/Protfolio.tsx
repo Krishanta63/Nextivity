@@ -287,7 +287,7 @@ export default function Portfolio() {
 
             <a
               href="#contact"
-              className="group inline-flex w-fit items-center gap-4 rounded-full bg-[#101010] px-7 py-4 text-sm font-semibold text-white transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="group inline-flex w-fit items-center gap-4 rounded-full bg-white px-7 py-4 text-sm font-semibold !text-[#101010] transition-transform duration-300 hover:-translate-y-0.5"
             >
               Start a project
               <ArrowUpRight

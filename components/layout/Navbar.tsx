@@ -143,7 +143,7 @@ export default function Navbar() {
           onClick={() => handleNavigation("#home")}
           className="text-2xl font-extrabold tracking-tighter"
         >
-          STUDIO<span className="text-accent">.</span>
+          NEXTIVITY<span className="text-accent">.</span>
         </a>
 
         <button

@@ -1,11 +1,13 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { AtSign, PenLine } from "lucide-react";
+import { AtSign, PenLine, type LucideIcon } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
+import type { IconType } from "react-icons";
+import ContactForm from "./ContactForm";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,21 +16,34 @@ gsap.registerPlugin(ScrollTrigger);
  * ------------------------------------------------------------------ */
 const SENTENCE = ["Studio", "say"]; // the words before the card, e.g. ["Jext", "say"]
 const HELLO = "hello!";
-const WHATSAPP = "https://wa.me/0000000000";
-const EMAIL = "mailto:hello@yourstudio.com";
-const ENQUIRY = "#contact"; // the form in your Contact section
+const WHATSAPP = "https://wa.me/+9779847774304";
+const EMAIL = "mailto:nextivityhub@gmail.com";
 const PIN_LENGTH = "+=450%"; // scroll distance of the whole effect (bigger = slower)
 
-const ACTIONS = [
+type Action = {
+  label: string;
+  Icon: LucideIcon | IconType;
+  href?: string; // normal link
+  opensForm?: boolean; // opens the enquiry form instead of following a link
+};
+
+const ACTIONS: Action[] = [
   { label: "WhatsApp", href: WHATSAPP, Icon: FaWhatsapp },
   { label: "Email", href: EMAIL, Icon: AtSign },
-  { label: "Enquiry form", href: ENQUIRY, Icon: PenLine },
+  { label: "Enquiry form", opensForm: true, Icon: PenLine },
 ];
+
+const actionClass =
+  "hello-action group relative grid h-[68px] w-[68px] place-items-center rounded-full border border-white/20 bg-white/[0.03] text-white/80 transition-all duration-500 hover:border-[#8f98e6] hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
 
 export default function Contact() {
   const sectionRef = useRef<HTMLElement>(null);
   const slotRef = useRef<HTMLSpanElement>(null);
   const cardRef = useRef<HTMLSpanElement>(null);
+  const formWrapRef = useRef<HTMLDivElement>(null);
+
+  // The form stays hidden until the visitor clicks "Enquiry form"
+  const [formOpen, setFormOpen] = useState(false);
 
   useGSAP(
     () => {
@@ -112,75 +127,137 @@ export default function Contact() {
     { scope: sectionRef }
   );
 
+  /** Smoothly bring the form into view */
+  function scrollToForm() {
+    const el = document.getElementById("contact-form");
+    if (!el) return;
+    const lenis = (window as unknown as { lenis?: { scrollTo: (t: HTMLElement) => void } }).lenis;
+    if (lenis) {
+      lenis.scrollTo(el);
+    } else {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    }
+  }
+
+  function handleEnquiry() {
+    if (formOpen) scrollToForm();
+    else setFormOpen(true);
+  }
+
+  /* When the form first appears: fade it in, re-measure the page, scroll to it */
+  useEffect(() => {
+    if (!formOpen) return;
+
+    const wrap = formWrapRef.current;
+    if (wrap && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      gsap.fromTo(
+        wrap,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.9, ease: "power2.out", clearProps: "opacity" }
+      );
+    }
+
+    const raf = requestAnimationFrame(() => {
+      ScrollTrigger.refresh(); // the page just got longer
+      scrollToForm();
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [formOpen]);
+
   return (
-    <section
-      ref={sectionRef}
-      id="hello"
-      className="relative h-svh overflow-hidden bg-[#101010] text-white"
-    >
-      <style>{`
-        .hg { background: linear-gradient(90deg,#f47b2a,#c47a9a 55%,#6f7be8); -webkit-background-clip: text; background-clip: text; color: transparent; }
-        @keyframes hello-bob { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-8px) rotate(1.2deg); } }
-        .hello-bob { animation: hello-bob 4.5s ease-in-out infinite; }
-        @media (prefers-reduced-motion: reduce) { .hello-bob { animation: none; } }
-      `}</style>
+    <>
+      <section
+        ref={sectionRef}
+        id="contact"
+        className="relative h-svh overflow-hidden bg-[#101010] text-white"
+      >
+        <style>{`
+          .hg { background: linear-gradient(90deg,#f47b2a,#c47a9a 55%,#6f7be8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+          @keyframes hello-bob { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-8px) rotate(1.2deg); } }
+          .hello-bob { animation: hello-bob 4.5s ease-in-out infinite; }
+          @media (prefers-reduced-motion: reduce) { .hello-bob { animation: none; } }
+        `}</style>
 
-      {/* Navy backdrop that fades in from the previous section's dark */}
-      <div
-        className="hello-bg pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse at 50% 35%, #12275a 0%, #0b1a3f 40%, #070d22 75%, #04060f 100%)",
-        }}
-        aria-hidden
-      />
+        {/* Navy backdrop that fades in from the previous section's dark */}
+        <div
+          className="hello-bg pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse at 50% 35%, #12275a 0%, #0b1a3f 40%, #070d22 75%, #04060f 100%)",
+          }}
+          aria-hidden
+        />
 
-      <div className="relative z-10 flex h-full flex-col items-center px-6 pt-[17vh] text-center md:px-10">
-        <h2
-          aria-label={`${SENTENCE.join(" ")} ${HELLO}`}
-          className="flex flex-wrap items-center justify-center gap-x-[0.28em] text-[clamp(2.25rem,7.4vw,7rem)] font-light leading-[1.15] text-[#e6e9f2]"
-          style={{ textShadow: "0 0 24px rgba(190,205,255,0.35)" }}
-        >
-          {SENTENCE.map((word) => (
-            <span key={word} aria-hidden className="inline-block whitespace-nowrap">
-              {[...word].map((c, i) => (
-                <span key={i} className="hello-char inline-block">
-                  {c}
-                </span>
-              ))}
-            </span>
-          ))}
+        <div className="relative z-10 flex h-full flex-col items-center px-6 pt-[17vh] text-center md:px-10">
+          <h2
+            aria-label={`${SENTENCE.join(" ")} ${HELLO}`}
+            className="flex flex-wrap items-center justify-center gap-x-[0.28em] text-[clamp(2.25rem,7.4vw,7rem)] font-light leading-[1.15] text-[#e6e9f2]"
+            style={{ textShadow: "0 0 24px rgba(190,205,255,0.35)" }}
+          >
+            {SENTENCE.map((word) => (
+              <span key={word} aria-hidden className="inline-block whitespace-nowrap">
+                {[...word].map((c, i) => (
+                  <span key={i} className="hello-char inline-block">
+                    {c}
+                  </span>
+                ))}
+              </span>
+            ))}
 
-          {/* Slot = the card's final place. The card itself starts big in the centre. */}
-          <span ref={slotRef} aria-hidden className="relative inline-block">
-            <span ref={cardRef} className="relative z-20 block will-change-transform">
-              <span className="hello-bob relative block">
-                <span className="absolute inset-0 rounded-[0.28em] border border-white/25 bg-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_24px_70px_rgba(0,0,0,0.55)] backdrop-blur-xl" />
-                <span className="hg relative block px-[0.42em] pb-[0.14em] pt-[0.04em] font-light">
-                  {HELLO}
+            {/* Slot = the card's final place. The card itself starts big in the centre. */}
+            <span ref={slotRef} aria-hidden className="relative inline-block">
+              <span ref={cardRef} className="relative z-20 block will-change-transform">
+                <span className="hello-bob relative block">
+                  <span className="absolute inset-0 rounded-[0.28em] border border-white/25 bg-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_24px_70px_rgba(0,0,0,0.55)] backdrop-blur-xl" />
+                  <span className="hg relative block px-[0.42em] pb-[0.14em] pt-[0.04em] font-light">
+                    {HELLO}
+                  </span>
                 </span>
               </span>
             </span>
-          </span>
-        </h2>
+          </h2>
 
-        {/* Contact buttons */}
-        <div className="mt-[8vh] flex items-center justify-center gap-5">
-          {ACTIONS.map(({ label, href, Icon }) => (
-            <a
-              key={label}
-              href={href}
-              aria-label={label}
-              className="hello-action group relative grid h-[68px] w-[68px] place-items-center rounded-full border border-white/20 bg-white/[0.03] text-white/80 transition-all duration-500 hover:border-[#8f98e6] hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-            >
-              <Icon size={22} className="transition-transform duration-500 group-hover:scale-110" />
-              <span className="pointer-events-none absolute top-full mt-3 whitespace-nowrap text-xs text-white/60 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                {label}
-              </span>
-            </a>
-          ))}
+          {/* Contact buttons */}
+          <div className="mt-[8vh] flex items-center justify-center gap-5">
+            {ACTIONS.map(({ label, href, opensForm, Icon }) => {
+              const content = (
+                <>
+                  <Icon size={22} className="transition-transform duration-500 group-hover:scale-110" />
+                  <span className="pointer-events-none absolute top-full mt-3 whitespace-nowrap text-xs text-white/60 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                    {label}
+                  </span>
+                </>
+              );
+
+              return opensForm ? (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={handleEnquiry}
+                  aria-label={label}
+                  aria-expanded={formOpen}
+                  aria-controls="contact-form"
+                  className={actionClass}
+                >
+                  {content}
+                </button>
+              ) : (
+                <a key={label} href={href} aria-label={label} className={actionClass}>
+                  {content}
+                </a>
+              );
+            })}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* The enquiry form only exists after "Enquiry form" is clicked */}
+      {formOpen && (
+        <div ref={formWrapRef}>
+          <ContactForm />
+        </div>
+      )}
+    </>
   );
 }

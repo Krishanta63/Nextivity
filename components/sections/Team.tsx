@@ -15,8 +15,8 @@ type Member = {
   bio: string;
   skills: string[];
   image: string;
-  portfolio: string; // personal website
-  cv: string; // link to PDF (e.g. "/cv/biswash.pdf") or Drive link
+  portfolio: string;
+  // cv: string; // link to PDF (e.g. "/cv/biswash.pdf") or Drive link
 };
 
 const teamMembers: Member[] = [
@@ -27,8 +27,8 @@ const teamMembers: Member[] = [
     bio: "Builds the APIs, databases and logic that keep our apps fast and reliable.",
     skills: ["Node.js", "Express", "MongoDB", "React"],
     image: "/images/team/biswashh.jpeg",
-    portfolio: "https://biswash.dev",
-    cv: "/cv/biswash-mainali.pdf",
+    portfolio: "https://biswash-portfolio-git-main-biswash12-stacs-projects.vercel.app",
+    // cv: "/cv/biswash-mainali.pdf",
   },
   {
     name: "Kiran Timinalsa",
@@ -38,7 +38,7 @@ const teamMembers: Member[] = [
     skills: ["After Effects", "Illustrator", "Branding"],
     image: "/images/team/kiran.jpeg",
     portfolio: "https://kiran.design",
-    cv: "/cv/kiran-timinalsa.pdf",
+    // cv: "/cv/kiran-timinalsa.pdf",
   },
   {
     name: "Abhishek Lamichhane",
@@ -48,7 +48,7 @@ const teamMembers: Member[] = [
     skills: ["Premiere Pro", "DaVinci Resolve", "Colour grading"],
     image: "/images/team/ab.jpeg",
     portfolio: "https://abhishek.studio",
-    cv: "/cv/abhishek-lamichhane.pdf",
+    // cv: "/cv/abhishek-lamichhane.pdf",
   },
   {
     name: "Ajay Gupta",
@@ -57,8 +57,8 @@ const teamMembers: Member[] = [
     bio: "Keeps every project on time and on brief, and designs when the team needs a hand.",
     skills: ["Planning", "Client communication", "Photoshop"],
     image: "/images/team/ajay.jpeg",
-    portfolio: "https://ajaygupta.me",
-    cv: "/cv/ajay-gupta.pdf",
+    portfolio: "https://my-portfoliojay.vercel.app/",
+    // cv: "/cv/ajay-gupta.pdf",
   },
   {
     name: "Krishanta Shrestha",
@@ -67,8 +67,8 @@ const teamMembers: Member[] = [
     bio: "Designs interfaces in Figma and builds them in code, with animation that feels smooth.",
     skills: ["Next.js", "GSAP", "Tailwind", "Figma"],
     image: "/images/team/krishanta.jpeg",
-    portfolio: "https://krishanta.com",
-    cv: "/cv/krishanta-shrestha.pdf",
+    portfolio: "https://krishantaa.vercel.app/",
+    // cv: "/cv/krishanta-shrestha.pdf",
   },
 ];
 
@@ -189,18 +189,19 @@ function ProfilePanel({
               href={member.portfolio}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#101010] px-7 py-4 text-sm font-semibold text-white transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex items-center gap-2 rounded-full bg-[#101010] px-7 py-4 text-sm font-semibold !text-white transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              Visit website <ArrowUpRight size={18} />
+              Visit website
+              <ArrowUpRight size={18} className="!text-white" />
             </a>
-            <a
+            {/* <a
               href={member.cv}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-[#101010] px-7 py-4 text-sm font-semibold transition-colors duration-300 hover:bg-[#101010] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               View CV <ArrowUpRight size={18} />
-            </a>
+            </a> */}
           </div>
         </div>
       </div>
@@ -324,9 +325,8 @@ export default function Team() {
                   onMouseEnter={() => setHovered(i)}
                   onFocus={() => setHovered(i)}
                   onBlur={() => setHovered(null)}
-                  className={`group flex w-full items-center gap-4 py-7 text-left transition-all duration-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#E62929] md:gap-8 md:py-10 ${
-                    dimmed ? "opacity-30" : "opacity-100"
-                  }`}
+                  className={`group flex w-full items-center gap-4 py-7 text-left transition-all duration-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#E62929] md:gap-8 md:py-10 ${dimmed ? "opacity-30" : "opacity-100"
+                    }`}
                 >
                   {/* thumbnail on touch screens, where there is no hover */}
                   <img
@@ -387,9 +387,8 @@ export default function Team() {
             key={m.name}
             src={m.image}
             alt=""
-            className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ${
-              hovered === i ? "scale-100 opacity-100" : "scale-110 opacity-0"
-            }`}
+            className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ${hovered === i ? "scale-100 opacity-100" : "scale-110 opacity-0"
+              }`}
           />
         ))}
       </div>
