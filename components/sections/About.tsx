@@ -37,7 +37,7 @@ const techStack = [
     //   { name: "Photoshop", icon: siAdobephotoshop, position: "tech-photoshop" },
     //   { name: "Illustrator", icon: siAdobeillustrator, position: "tech-illustrator" },
     //   { name: "After Effects", icon: siAdobeaftereffects, position: "tech-aftereffects" },
-    { name: "Blender", icon: siBlender, position: "tech-blender" },
+    // { name: "Blender", icon: siBlender, position: "tech-blender" },
     { name: "Flutter", icon: siFlutter, position: "tech-flutter" },
 ];
 
