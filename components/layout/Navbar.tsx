@@ -182,7 +182,7 @@ export default function Navbar() {
             onClick={() => handleNavigation("link.href")}
             className="text-2xl font-extrabold tracking-tighter"
           >
-            STUDIO<span className="text-accent">.</span>
+            NEXTIVITY<span className="text-accent">.</span>
           </a>
 
           <button
@@ -258,10 +258,10 @@ export default function Navbar() {
               <p className="section-label mb-3">{`LET'S CONNECT`}</p>
 
               <a
-                href="mailto:hello@studio.com"
+                href="mailto:nextivityhub@gmail.com"
                 className="text-sm hover:text-[#E62929] transition-colors"
               >
-                hello@studio.com ↗
+                Nextivityhub@gmail.com ↗
               </a>
 
               <p className="text-xs text-[#999999] mt-5 leading-6">

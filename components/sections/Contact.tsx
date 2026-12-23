@@ -12,13 +12,13 @@ import ContactForm from "./ContactForm";
 gsap.registerPlugin(ScrollTrigger);
 
 /* ------------------------------------------------------------------
- * EDIT THESE
- * ------------------------------------------------------------------ */
-const SENTENCE = ["Studio", "say"]; // the words before the card, e.g. ["Jext", "say"]
+* EDIT THESE
+* ------------------------------------------------------------------ */
+const SENTENCE = ["NEXTIVITY", "say"]; // the words before the card, e.g. ["Jext", "say"]
 const HELLO = "hello!";
 const WHATSAPP = "https://wa.me/+9779847774304";
 const EMAIL = "mailto:nextivityhub@gmail.com";
-const PIN_LENGTH = "+=450%"; // scroll distance of the whole effect (bigger = slower)
+const PIN_LENGTH = "+=250%"; // scroll distance of the whole effect (bigger = slower)
 
 type Action = {
   label: string;
@@ -88,8 +88,18 @@ export default function Contact() {
         });
 
         // 1) Page darkens to navy; "hello!" appears in the middle and slowly grows
-        tl.fromTo(".hello-bg", { opacity: 0 }, { opacity: 1, duration: 1.4 }, 0)
-          .fromTo(".hello-bob", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0)
+        tl.fromTo(
+          ".hello-bg",
+          { opacity: 0 },
+          { opacity: 1, duration: 0.5 },
+          0
+        )
+          .fromTo(
+            ".hello-bob",
+            { opacity: 0 },
+            { opacity: 1, duration: 0.4 },
+            0
+          )
           .fromTo(
             card,
             { x: dx, y: dy, scale: 0.2, rotation: 14 },
@@ -173,11 +183,11 @@ export default function Contact() {
         className="relative h-svh overflow-hidden bg-[#101010] text-white"
       >
         <style>{`
-          .hg { background: linear-gradient(90deg,#f47b2a,#c47a9a 55%,#6f7be8); -webkit-background-clip: text; background-clip: text; color: transparent; }
-          @keyframes hello-bob { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-8px) rotate(1.2deg); } }
-          .hello-bob { animation: hello-bob 4.5s ease-in-out infinite; }
-          @media (prefers-reduced-motion: reduce) { .hello-bob { animation: none; } }
-        `}</style>
+            .hg { background: linear-gradient(90deg,#f47b2a,#c47a9a 55%,#6f7be8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+            @keyframes hello-bob { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-8px) rotate(1.2deg); } }
+            .hello-bob { animation: hello-bob 4.5s ease-in-out infinite; }
+            @media (prefers-reduced-motion: reduce) { .hello-bob { animation: none; } }
+          `}</style>
 
         {/* Navy backdrop that fades in from the previous section's dark */}
         <div

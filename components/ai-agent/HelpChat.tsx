@@ -20,11 +20,12 @@ type DestKey = keyof typeof DEST;
 
 // Which side of the screen the help button and chat sit on.
 // Use "left" if another chat button is already in the bottom-right corner.
-const SIDE: "left" | "right" = "left";
-const SIDE_CLASS = SIDE === "left" ? "left-4 md:left-6" : "right-4 md:right-6";
+// const SIDE: "left" | "right" = "left";
+// const SIDE_CLASS = SIDE === "left" ? "left-4 md:left-6" : "right-4 md:right-6";
+const SIDE_CLASS = "right-4 md:right-6";
 
 const GREETING =
-  "Hi! I’m the studio assistant. Tell me what you’re looking for and I’ll take you straight there.";
+  "Hi! I’m the NEXTIVITY assistant. Tell me what you’re looking for and I’ll take you straight there.";
 
 const STARTERS = [
   "What do you offer?",
@@ -233,7 +234,7 @@ export default function HelpChat() {
           <div>
             <p className="flex items-center gap-2 text-base font-semibold">
               <span className="h-2 w-2 rounded-full bg-[#E62929]" />
-              Studio assistant
+              NEXTIVITY assistant
             </p>
             <p className="text-xs text-[#999999]">Ask a question and I’ll take you there</p>
           </div>

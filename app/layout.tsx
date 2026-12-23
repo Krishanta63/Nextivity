@@ -20,8 +20,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Studio — Creative Digital Agency",
-    template: "%s | Studio",
+    default: "NEXTIVITY — Creative Digital Agency",
+    template: "%s | NEXTIVITY",
   },
   description:
     "We design, develop and build meaningful digital experiences. Websites, web applications, mobile apps, branding and motion design.",
@@ -49,7 +49,7 @@ export default function RootLayout({
         <PageTransitionProvider>
           <SmoothScroll />
           {children}
-          <AIAgent />
+          {/* <AIAgent /> */}
           <HelpChat />
         </PageTransitionProvider>
       </body>

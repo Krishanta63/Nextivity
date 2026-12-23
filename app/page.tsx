@@ -22,6 +22,7 @@ import Navbar from "@/components/layout/Navbar";
 import Services from "@/components/sections/Services";
 import Portfolio from "@/components/sections/Protfolio";
 import Team from "@/components/sections/Team";
+import About from "@/components/sections/About";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/layout/Footer";
 
@@ -53,7 +54,7 @@ const LOGOS: { name: string; Icon: IconType; color: string }[] = [
   { name: "Node.js", Icon: SiNodedotjs, color: "#5FA04E" },
   { name: "Flutter", Icon: SiFlutter, color: "#47C5FB" },
   { name: "Figma", Icon: SiFigma, color: "#F24E1E" },
-  { name: "Blender", Icon: SiBlender, color: "#F5792A" },
+  // { name: "Blender", Icon: SiBlender, color: "#F5792A" },
   // { name: "GSAP", Icon: SiGreensock, color: "#88CE02" },
 ];
 
@@ -442,7 +443,7 @@ export default function Home() {
               </div>
 
               {/* Glass card with the changing word */}
-              <div className="card-zoom relative mx-auto -mt-[3.2vw] w-fit text-[clamp(2.5rem,7.4vw,7rem)]">
+              <div className="card-zoom relative mx-auto mt-[1.5vw] w-fit text-[clamp(2.5rem,7.4vw,7rem)]">
                 <div className="card-intro">
                   <div className="card-float relative">
                     <div
@@ -487,6 +488,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <About />
 
       <Services />
       <Portfolio />

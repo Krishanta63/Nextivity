@@ -139,8 +139,8 @@ export default function ProjectDetail({ project }: Props) {
           </div>
 
           <div className="detail-meta col-span-2 md:col-span-1">
-            <p className="section-label mb-3">STUDIO</p>
-            <p className="text-sm">STUDIO®</p>
+            <p className="section-label mb-3">NEXTIVITY</p>
+            <p className="text-sm">NEXTIVITY®</p>
           </div>
         </div>
       </section>
@@ -182,6 +182,21 @@ export default function ProjectDetail({ project }: Props) {
             <p className="mt-10 max-w-2xl text-sm md:text-base text-[#999999] leading-8">
               {project.overview}
             </p>
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mt-10 inline-flex items-center gap-5 border-b border-[#E62929] pb-4 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-colors duration-300 hover:text-[#E62929]"
+              >
+                Visit live website
+
+                <ArrowUpRight
+                  size={20}
+                  className="text-[#E62929] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
+              </a>
+            )}
           </div>
         </div>
       </section>
@@ -259,7 +274,7 @@ export default function ProjectDetail({ project }: Props) {
           <p className="section-label mb-8">HAVE SOMETHING IN MIND?</p>
 
           <h2 className="text-[clamp(3.5rem,10vw,9rem)] leading-[0.85] font-extrabold tracking-[-0.09em]">
-           {`LET'S CREATE`} 
+            {`LET'S CREATE`}
             <br />
             SOMETHING NEXT.
           </h2>

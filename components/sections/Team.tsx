@@ -27,7 +27,7 @@ const teamMembers: Member[] = [
     bio: "Builds the APIs, databases and logic that keep our apps fast and reliable.",
     skills: ["Node.js", "Express", "MongoDB", "React"],
     image: "/images/team/Biswashh.jpeg",
-    portfolio: "https://biswash-portfolio-git-main-biswash12-stacs-projects.vercel.app",
+    portfolio: "https://biswash-portfolio.vercel.app/",
     // cv: "/cv/biswash-mainali.pdf",
   },
   {
@@ -221,7 +221,7 @@ export default function Team() {
 
   useGSAP(
     () => {
-      gsap.from(".team-heading > *", {
+      gsap.from(".teamHeading > *", {
         y: 70,
         opacity: 0,
         stagger: 0.12,
@@ -289,7 +289,7 @@ export default function Team() {
     >
       <div className="container-main">
         {/* HEADER */}
-        <div className="team-heading mb-16 md:mb-24">
+        <div className="teamHeading mb-16 md:mb-24">
           <p className="mb-8 flex items-center gap-3 text-sm text-[#999999]">
             <span className="h-2 w-2 rounded-full bg-[#E62929]" />
             The people behind the work
@@ -306,7 +306,7 @@ export default function Team() {
 
             <p className="max-w-sm text-base leading-8 text-[#999999]">
               Five students, five skills, one studio. Pick a name to see who
-              they are, visit their website or read their CV.
+              they are, visit their website.
             </p>
           </div>
         </div>

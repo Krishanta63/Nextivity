@@ -161,7 +161,7 @@ function PageTransitionContent({ children }: ProviderProps) {
         aria-hidden="true"
       >
         <div className="absolute top-8 left-6 right-6 flex justify-between text-[10px] font-semibold uppercase tracking-[0.2em] md:left-12 md:right-12">
-          <span>STUDIO®</span>
+          <span>NEXTIVITY®</span>
           <span>DESIGN × TECHNOLOGY</span>
         </div>
 

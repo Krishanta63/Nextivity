@@ -56,7 +56,7 @@ const INITIAL_MESSAGE: Message = {
     id: "1",
     role: "assistant",
     content:
-        "Hey! I'm your creative studio assistant. I can help you explore ideas, understand our services, or start a new digital project. What are you thinking about?",
+        "Hey! I'm your creative NEXTIVITY assistant. I can help you explore ideas, understand our services, or start a new digital project. What are you thinking about?",
 };
 
 const SUGGESTIONS = [
@@ -450,7 +450,7 @@ export default function AIAgent() {
 
                             <div>
                                 <h3 className="text-sm font-semibold">
-                                    Creative Studio AI
+                                    Creative NEXTIVITY AI
                                 </h3>
 
                                 <p className="text-xs text-white/80">
