@@ -147,7 +147,7 @@ useGSAP(
             <Link href="#about">About</Link>
             <Link href="#services">Services</Link>
             <Link href="#work">Selected Work</Link>
-            <Link href="#contact">Contact</Link>
+            <Link href="/contact">Contact</Link>
           </div>
 
           <div className="footer-column footer-reveal">

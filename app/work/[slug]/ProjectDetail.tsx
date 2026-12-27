@@ -7,6 +7,7 @@ import { ArrowDown, ArrowLeft, ArrowUpRight } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import { useGSAP } from "@gsap/react";
 import type { Project } from "@/data/projects";
+import { TransitionLink } from "@/components/animations/PageTransition";
 
 type Props = {
   project: Project;
@@ -109,10 +110,6 @@ export default function ProjectDetail({ project }: Props) {
       <section className="container-main pt-24 md:pt-36 pb-16">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-10">
           <div className="max-w-5xl">
-            <p className="detail-number section-label text-[#E62929] mb-7">
-              PROJECT / {project.number}
-            </p>
-
             <div className="overflow-hidden">
               <h1 className="detail-title text-[clamp(3.5rem,11vw,10rem)] leading-[0.82] font-extrabold tracking-[-0.09em]">
                 {project.title}
@@ -121,7 +118,7 @@ export default function ProjectDetail({ project }: Props) {
             </div>
           </div>
 
-          <div className="detail-meta flex flex-col gap-3 md:min-w-[220px]">
+          <div className="detail-meta flex flex-col gap-3 md:min-w-55">
             <p className="section-label">PROJECT CATEGORY</p>
             <p className="text-sm text-[#F5F5F5]">{project.category}</p>
           </div>
@@ -147,7 +144,7 @@ export default function ProjectDetail({ project }: Props) {
 
       {/* HERO IMAGE */}
       <section className="container-main">
-        <div className="detail-hero-image relative overflow-hidden aspect-[4/3] md:aspect-[16/8] bg-[#202820]">
+        <div className="detail-hero-image relative overflow-hidden aspect-4/3 md:aspect-16/8 bg-[#202820]">
           <div
             className="absolute inset-0 bg-cover bg-center"
             style={{
@@ -170,7 +167,7 @@ export default function ProjectDetail({ project }: Props) {
         <div className="grid md:grid-cols-[1fr_2fr] gap-12 md:gap-20">
           <div className="detail-reveal">
             <p className="section-label text-[#E62929]">
-              01 / THE OVERVIEW
+              THE OVERVIEW
             </p>
           </div>
 
@@ -206,7 +203,7 @@ export default function ProjectDetail({ project }: Props) {
         <div className="container-main grid md:grid-cols-2 gap-16">
           <div className="detail-reveal">
             <p className="section-label text-[#E62929] mb-8">
-              02 / THE CHALLENGE
+               THE CHALLENGE
             </p>
 
             <h3 className="text-3xl md:text-5xl font-bold tracking-[-0.07em] mb-7">
@@ -220,7 +217,7 @@ export default function ProjectDetail({ project }: Props) {
 
           <div className="detail-reveal">
             <p className="section-label text-[#E62929] mb-8">
-              03 / THE APPROACH
+               THE APPROACH
             </p>
 
             <h3 className="text-3xl md:text-5xl font-bold tracking-[-0.07em] mb-7">
@@ -238,7 +235,7 @@ export default function ProjectDetail({ project }: Props) {
       <section className="container-main py-28 md:py-36">
         <div className="detail-reveal">
           <p className="section-label text-[#E62929] mb-10">
-            04 / WHAT WE EXPLORED
+             WHAT WE EXPLORED
           </p>
 
           <h2 className="text-4xl md:text-7xl font-extrabold tracking-[-0.08em] mb-14">
@@ -280,17 +277,18 @@ export default function ProjectDetail({ project }: Props) {
           </h2>
 
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-10 mt-16">
-            <Link
-              href="/#contact"
-              className="inline-flex items-center gap-5 border-b border-[#080808]/40 pb-4 text-xs uppercase tracking-[0.15em] group"
+            <TransitionLink
+              href="/contact"
+              label="Contact Us"
+              className="group inline-flex items-center gap-3 rounded-full border border-[#E62929] bg-[#E62929] px-6 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:border-white hover:bg-white hover:text-[#080808]!"
             >
-              Start a project
+              <span className="text-inherit!">Start a Project</span>
 
               <ArrowUpRight
-                size={20}
-                className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                size={16}
+                className="shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               />
-            </Link>
+            </TransitionLink>
 
             <Link
               href="/#work"

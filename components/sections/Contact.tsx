@@ -212,7 +212,7 @@ export default function Contact() {
             <span ref={slotRef} aria-hidden className="relative inline-block">
               <span ref={cardRef} className="relative z-20 block will-change-transform">
                 <span className="hello-bob relative block">
-                  <span className="absolute inset-0 rounded-[0.28em] border border-white/25 bg-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_24px_70px_rgba(0,0,0,0.55)] backdrop-blur-xl" />
+                  <span className="absolute inset-0 rounded-[0.28em] border border-white/25 bg-white/8 shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_24px_70px_rgba(0,0,0,0.55)] backdrop-blur-xl" />
                   <span className="hg relative block px-[0.42em] pb-[0.14em] pt-[0.04em] font-light">
                     {HELLO}
                   </span>

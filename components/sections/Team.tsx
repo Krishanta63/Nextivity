@@ -4,10 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/gsap";
 import { useGSAP } from "@gsap/react";
 import { ArrowUpRight, X } from "lucide-react";
+import Image from "next/image";
 
-/* ------------------------------------------------------------------ */
-/* DATA — replace the portfolio / cv links with each member's real ones */
-/* ------------------------------------------------------------------ */
+
 type Member = {
   name: string;
   role: string;
@@ -86,9 +85,7 @@ const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ------------------------------------------------------------------ */
-/* PROFILE PANEL — opens when a person is clicked                      */
-/* ------------------------------------------------------------------ */
+
 function ProfilePanel({
   member,
   onClose,
@@ -153,22 +150,24 @@ function ProfilePanel({
       role="dialog"
       aria-modal="true"
       aria-label={`${member.name} profile`}
-      className="fixed inset-0 z-[100] overflow-y-auto bg-[#E62929] text-[#101010]"
+      className="fixed inset-0 z-100 overflow-y-auto bg-[#E62929] text-[#101010]"
     >
       <button
         onClick={close}
         aria-label="Close profile"
-        className="fixed right-5 top-5 z-10 grid h-12 w-12 place-items-center rounded-full bg-[#101010] text-white transition-transform duration-300 hover:rotate-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:right-8 md:top-8"
+        className="fixed right-5 top-5 z-10 grid h-12 w-12 place-items-center rounded-full bg-[#101010] text-white transition-transform duration-300 hover:rotate-90  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:right-8 md:top-8"
       >
         <X size={20} />
       </button>
 
       <div className="grid min-h-full md:grid-cols-2">
         <div className="relative h-[55vh] overflow-hidden bg-[#101010] md:h-auto">
-          <img
+          <Image
             src={member.image}
             alt={member.name}
-            className="panel-img absolute inset-0 h-full w-full object-cover"
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="panel-img object-cover"
           />
         </div>
 
@@ -177,7 +176,7 @@ function ProfilePanel({
             {member.role}, {member.specialty}
           </p>
 
-          <h3 className="panel-in text-[clamp(2.75rem,6vw,5.5rem)] font-extrabold leading-[0.92] tracking-[-0.05em]">
+          <h3 className="panel-in text-[clamp(2.75rem,6vw,5.5rem)] font-extrabold leading-[0.92] tracking-tighter">
             {member.name}
           </h3>
 
@@ -194,25 +193,19 @@ function ProfilePanel({
             ))}
           </ul>
 
-          <div className="panel-in flex flex-wrap gap-3">
-            <a
-              href={member.portfolio}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#101010] px-7 py-4 text-sm font-semibold !text-white transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              Visit website
-              <ArrowUpRight size={18} className="!text-white" />
-            </a>
-            {/* <a
-              href={member.cv}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[#101010] px-7 py-4 text-sm font-semibold transition-colors duration-300 hover:bg-[#101010] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              View CV <ArrowUpRight size={18} />
-            </a> */}
-          </div>
+          {member.portfolio && (
+            <div className="panel-in flex flex-wrap gap-3">
+              <a
+                href={member.portfolio}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#101010] px-7 py-4 text-sm font-semibold text-white transition-transform duration-300 hover:-translate-y-0.5"
+              >
+                Visit website
+                <ArrowUpRight size={18} />
+              </a>
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -335,17 +328,20 @@ export default function Team() {
                   onMouseEnter={() => setHovered(i)}
                   onFocus={() => setHovered(i)}
                   onBlur={() => setHovered(null)}
-                  className={`group flex w-full items-center gap-4 py-7 text-left transition-all duration-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#E62929] md:gap-8 md:py-10 ${dimmed ? "opacity-30" : "opacity-100"
+                  className={`group flex w-full items-center gap-4 py-7 text-left transition-all duration-500  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E62929] md:gap-8 md:py-10 ${dimmed ? "opacity-30" : "opacity-100"
                     }`}
                 >
                   {/* thumbnail on touch screens, where there is no hover */}
-                  <img
+                  <Image
                     src={m.image}
-                    alt=""
+                    alt={`${m.name} portrait`}
+                    width={56}
+                    height={64}
+                    sizes="56px"
                     className="h-16 w-14 flex-none rounded-sm object-cover grayscale lg:hidden"
                   />
 
-                  <span className="flex-1 text-[clamp(1.9rem,5.5vw,5rem)] font-extrabold leading-none tracking-[-0.05em] transition-all duration-500 group-hover:translate-x-4 group-hover:text-[#E62929]">
+                  <span className="flex-1 text-[clamp(1.9rem,5.5vw,5rem)] font-extrabold leading-none tracking-tighter transition-all duration-500 group-hover:translate-x-4 group-hover:text-[#E62929]">
                     {m.name}
                   </span>
 
@@ -367,7 +363,7 @@ export default function Team() {
         {/* MARQUEE CTA */}
         <a
           href="#contact"
-          className="group mt-24 block overflow-hidden border-y border-white/15 py-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E62929]"
+          className="group mt-24 block overflow-hidden border-y border-white/15 py-6  focus-visible:outline-2 focus-visible:outline-[#E62929]"
         >
           <div ref={marqueeRef} className="flex w-max whitespace-nowrap">
             {[0, 1].map((n) => (
@@ -390,14 +386,16 @@ export default function Team() {
       <div
         ref={previewRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-40 hidden h-[300px] w-[240px] overflow-hidden bg-[#1b1b1b] opacity-0 invisible lg:block"
+        className="pointer-events-none fixed left-0 top-0 z-40 hidden h-75 w-60 overflow-hidden bg-[#1b1b1b] opacity-0 invisible lg:block"
       >
         {teamMembers.map((m, i) => (
-          <img
+          <Image
             key={m.name}
             src={m.image}
-            alt=""
-            className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ${hovered === i ? "scale-100 opacity-100" : "scale-110 opacity-0"
+            alt={`${m.name} portrait`}
+            fill
+            sizes="240px"
+            className={`object-cover transition-all duration-500 ${hovered === i ? "scale-100 opacity-100" : "scale-110 opacity-0"
               }`}
           />
         ))}

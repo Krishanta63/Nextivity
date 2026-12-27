@@ -120,3 +120,50 @@ html[data-theme="light"] .agency-footer .footer-top-button:hover {
 html[data-theme="light"] .agency-footer .footer-bottom button {
   color: #080808;
 }
+
+/* =========================================
+   SERVICES — LIGHT THEME
+========================================= */
+
+html[data-theme="light"] .services-section {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+html[data-theme="light"] .services-section .service-title {
+  color: var(--foreground);
+}
+
+html[data-theme="light"] .services-section .service-number,
+html[data-theme="light"] .services-section .service-detail-content p {
+  color: var(--muted);
+}
+
+html[data-theme="light"] .services-section .service-item {
+  border-color: var(--border);
+}
+
+html[data-theme="light"] .services-section .service-icon {
+  color: var(--foreground);
+  border-color: var(--border);
+}
+
+html[data-theme="light"] .services-section .service-tags {
+  color: var(--foreground);
+  border-color: var(--border);
+}
+
+html[data-theme="light"] .services-section .service-detail-image {
+  border-color: var(--border);
+}
+
+
+/* Keep dark buttons readable in light mode */
+html[data-theme="light"] .team-section .team-profile-button {
+  background-color: #101010;
+  color: #ffffff !important;
+}
+
+html[data-theme="light"] .team-section .team-profile-button svg {
+  color: #ffffff !important;
+}

@@ -6,11 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/**
- * Inertia-style smooth scrolling (Lenis) driven by GSAP's ticker,
- * so ScrollTrigger animations stay perfectly in sync.
- * Place at: components/layout/SmoothScroll.tsx
- */
+
 export default function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

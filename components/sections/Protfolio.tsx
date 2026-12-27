@@ -241,17 +241,17 @@ export default function Portfolio() {
           {projects.map((project, i) => (
             <article
               key={project.number}
-              className={`project-card shrink-0 md:w-[min(34vw,38vh)] md:min-w-[300px] ${
+              className={`project-card shrink-0 md:w-[min(34vw,38vh)] md:min-w-75 ${
                 i % 2 === 1 ? "md:translate-y-8" : "md:-translate-y-4"
               }`}
             >
               <TransitionLink
                 href={`/work/${project.slug}`}
                 label={project.title}
-                className="project-image group relative block aspect-[4/5] overflow-hidden bg-[#1b1b1b] md:aspect-auto md:h-[min(46vh,50vw)]"
+                className="project-image group relative block aspect-4/5 overflow-hidden bg-[#1b1b1b] md:aspect-auto md:h-[min(46vh,50vw)]"
               >
                 <div
-                  className="project-image-inner absolute inset-y-0 -left-[12%] -right-[12%] bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                  className="project-image-inner absolute inset-y-0 left-[12%] right-[12%] bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                   style={{ backgroundImage: `url("${project.image}")` }}
                 />
                 <span className="absolute left-5 top-5 text-sm font-medium text-white mix-blend-difference">
@@ -267,7 +267,7 @@ export default function Portfolio() {
                   <span className="text-[#E62929]">{project.category}</span>
                   <span className="text-[#999999]">{project.year}</span>
                 </div>
-                <h3 className="mt-3 text-2xl font-bold tracking-[-0.05em] md:text-3xl">
+                <h3 className="mt-3 text-2xl font-bold tracking-tighter md:text-3xl">
                   {project.title}
                 </h3>
                 <p className="mt-2 max-w-sm text-sm leading-7 text-[#999999] md:line-clamp-2">
@@ -278,30 +278,31 @@ export default function Portfolio() {
           ))}
 
           {/* FINAL CARD */}
-          <div className="shrink-0 bg-[#E62929] p-8 text-[#101010] md:flex md:h-[min(52vh,60vw)] md:w-[min(38vw,60vh)] md:min-w-[340px] md:flex-col md:justify-between md:p-10">
+          <div className="shrink-0 bg-[#E62929] p-8 text-[#101010] md:flex md:h-[min(52vh,60vw)] md:w-[min(38vw,60vh)] md:min-w-85 md:flex-col md:justify-between md:p-10">
             <p className="text-base font-medium">Got an idea?</p>
 
             <h3 className="my-10 text-[clamp(2.75rem,5vw,5rem)] font-extrabold leading-[0.92] tracking-[-0.07em] md:my-0">
               Let’s build it together.
             </h3>
 
-            <a
-              href="#contact"
-              className="group inline-flex w-fit items-center gap-4 rounded-full bg-white px-7 py-4 text-sm font-semibold !text-[#101010] transition-transform duration-300 hover:-translate-y-0.5"
+            <TransitionLink
+              href="/contact"
+              label="Contact Us"
+              className="group mt-3 inline-flex w-fit items-center gap-4 rounded-full bg-white px-7 py-4 text-sm font-semibold text-[#101010]! transition-transform duration-300 hover:-translate-y-0.5"
             >
               Start a project
               <ArrowUpRight
                 size={18}
                 className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               />
-            </a>
+            </TransitionLink>
           </div>
         </div>
       </div>
 
       {/* FOOTER: progress + counter */}
       <div className="container-main py-6 md:py-8">
-        <div className="h-[2px] overflow-hidden bg-white/10">
+        <div className="h-0.5 overflow-hidden bg-white/10">
           <div
             ref={progressRef}
             className="h-full w-full origin-left scale-x-0 bg-[#E62929]"
@@ -324,7 +325,7 @@ export default function Portfolio() {
       <div
         ref={cursorRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-40 -ml-11 -mt-11 hidden h-[88px] w-[88px] place-items-center rounded-full bg-[#E62929] text-sm font-semibold text-white opacity-0 md:grid"
+        className="pointer-events-none fixed left-0 top-0 z-40 -ml-11 -mt-11 hidden h-22 w-22 place-items-center rounded-full bg-[#E62929] text-sm font-semibold text-white opacity-0 md:grid"
       >
         View
       </div>

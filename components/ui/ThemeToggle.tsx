@@ -43,7 +43,7 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
       onClick={toggle}
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
       title={isDark ? "Light theme" : "Dark theme"}
-      className={`relative grid h-11 w-11 flex-none place-items-center overflow-hidden rounded-full border border-white/20 transition-colors duration-300 hover:border-[#E62929] hover:text-[#E62929] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E62929] ${className}`}
+      className={`relative grid h-11 w-11 flex-none place-items-center overflow-hidden rounded-full border border-white/20 transition-colors duration-300 hover:border-[#E62929] hover:text-[#E62929]  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E62929] ${className}`}
     >
       <Sun
         size={18}

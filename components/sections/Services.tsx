@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { gsap } from "@/lib/gsap";
 import { useGSAP } from "@gsap/react";
 import { ArrowUpRight, Plus } from "lucide-react";
+import { TransitionLink } from "../animations/PageTransition";
 
 const services = [
     {
@@ -217,32 +218,23 @@ export default function Services() {
             id="services"
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
-            className="services-section relative overflow-hidden bg-[#080808] py-28 text-[#F5F5F5] md:py-40"
+           className="services-section relative overflow-hidden bg-background py-28 text-foreground md:py-40"
         >
             <div className="container-main">
 
                 {/* SECTION HEADER */}
                 <div className="services-header mb-20 flex flex-col justify-between gap-8 md:flex-row md:items-end">
-                    <div>
-                        <div className="mb-7 flex items-center gap-3">
-                            <span className="h-2 w-2 rounded-full bg-[#E62929]" />
 
-                            <p className="section-label">
-                                02 / WHAT WE DO
-                            </p>
-                        </div>
-
-                        <h2 className="text-[clamp(3.5rem,8vw,8rem)] font-extrabold leading-[0.85] tracking-[-0.08em]">
-                            OUR
-                            <br />
-                            <span className="text-[#E62929]">
-                                SERVICES.
-                            </span>
-                        </h2>
-                    </div>
+                    <h2 className="text-[clamp(3.5rem,8vw,8rem)] font-extrabold leading-[0.85] tracking-[-0.08em]">
+                        OUR
+                        <br />
+                        <span className="text-[#E62929]">
+                            SERVICES.
+                        </span>
+                    </h2>
 
                     <div className="max-w-xs">
-                        <p className="text-sm leading-7 text-[#999999] md:text-base">
+                        <p className="text-sm leading-7 	text-muted md:text-base">
                             From the first idea to the final experience, we
                             bring design, technology and creativity together
                             to move your business forward.
@@ -251,14 +243,14 @@ export default function Services() {
                 </div>
 
                 {/* SERVICES LIST */}
-                <div className="services-list border-t border-white/15">
+                <div className="services-list border-t border-(--border)">
                     {services.map((service, index) => {
                         const isActive = activeIndex === index;
 
                         return (
                             <div
                                 key={service.number}
-                                className={`service-item group relative border-b border-white/15 transition-colors duration-500 ${isActive ? "is-active" : ""
+                                className={`service-item group relative border-b border-(--border) transition-colors duration-500 ${isActive ? "is-active" : ""
                                     }`}
                             >
                                 {/* SERVICE ROW */}
@@ -272,12 +264,12 @@ export default function Services() {
                                     aria-controls={`service-details-${service.number}`}
                                 >
                                     <div className="flex items-start gap-4 md:items-center md:gap-10">
-                                        <span className="service-number pt-3 text-xs text-[#999999] md:pt-0">
+                                        <span className="service-number pt-3 text-xs 	text-muted md:pt-0">
                                             {service.number}
                                         </span>
 
                                         <div>
-                                            <span className="mb-2 block text-[9px] uppercase tracking-[0.2em] text-[#999999] md:hidden">
+                                            <span className="mb-2 block text-[9px] uppercase tracking-[0.2em] 	text-muted) md:hidden">
                                                 {service.category}
                                             </span>
 
@@ -288,7 +280,7 @@ export default function Services() {
                                     </div>
 
                                     <div
-                                        className={`service-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 transition-all duration-500 md:h-14 md:w-14 ${isActive
+                                        className={`service-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-(--border) transition-all duration-500 md:h-14 md:w-14 ${isActive
                                             ? "rotate-45 border-[#E62929] bg-[#E62929] text-white"
                                             : ""
                                             }`}
@@ -313,7 +305,7 @@ export default function Services() {
                                         <div className="service-detail-content grid gap-8 pl-9 pr-1 md:grid-cols-[0.9fr_1.1fr] md:gap-14 md:pl-[calc(2.5rem+2.5vw)]">
 
                                             {/* IMAGE */}
-                                            <div className="service-detail-image relative aspect-[16/10] overflow-hidden rounded-lg border border-white/10 md:aspect-[5/4]">
+                                            <div className="service-detail-image relative aspect-16/10 overflow-hidden rounded-lg border border-white/10 md:aspect-5/4">
                                                 <div
                                                     className="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-105"
                                                     style={{
@@ -321,7 +313,7 @@ export default function Services() {
                                                     }}
                                                 />
 
-                                                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                                                <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent" />
 
                                                 <span className="absolute bottom-4 left-4 text-[10px] uppercase tracking-[0.2em] text-white/70">
                                                     {service.category}
@@ -338,7 +330,7 @@ export default function Services() {
                                                     {service.title}
                                                 </h4>
 
-                                                <p className="max-w-xl text-sm leading-7 text-[#999999] md:text-base">
+                                                <p className="max-w-xl text-sm leading-7 	text-muted md:text-base">
                                                     {service.description}
                                                 </p>
 
@@ -347,7 +339,7 @@ export default function Services() {
                                                     {service.tags.map((tag) => (
                                                         <span
                                                             key={tag}
-                                                            className="rounded-full border border-white/15 px-4 py-2 text-[9px] uppercase tracking-wider text-white/75 transition-colors duration-300 hover:border-[#E62929] hover:text-[#E62929]"
+                                                            className="rounded-full border border-(--border) px-4 py-2 text-[9px] uppercase tracking-wider text-white/75 transition-colors duration-300 hover:border-[#E62929] hover:text-[#E62929]"
                                                         >
                                                             {tag}
                                                         </span>
@@ -355,18 +347,18 @@ export default function Services() {
                                                 </div>
 
                                                 {/* CTA */}
-                                                <a
-                                                    href="#contact"
-                                                    onClick={() => setActiveIndex(null)}
-                                                    className="group/project mt-9 inline-flex w-fit items-center gap-3 border-b border-[#E62929] pb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#E62929]"
+                                                <TransitionLink
+                                                    href="/contact"
+                                                    label="Contact Us"
+                                                    className="group mt-2 inline-flex items-center gap-3 rounded-full border border-[#E62929] bg-[#E62929] px-6 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:border-white hover:bg-white hover:text-[#080808]!"
                                                 >
-                                                    START A PROJECT
+                                                    <span className="text-inherit!">Start a Project</span>
 
                                                     <ArrowUpRight
-                                                        size={17}
-                                                        className="transition-transform duration-300 group-hover/project:translate-x-1 group-hover/project:-translate-y-1"
+                                                        size={16}
+                                                        className="shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                                                     />
-                                                </a>
+                                                </TransitionLink>
                                             </div>
                                         </div>
                                     </div>
@@ -401,7 +393,7 @@ export default function Services() {
                 ref={previewRef}
                 className="service-preview pointer-events-none absolute left-0 top-0 z-20 hidden md:block"
             >
-                <div className="relative aspect-[4/3] w-[280px] overflow-hidden rounded-xl border border-white/20 bg-[#111111] shadow-2xl lg:w-[350px]">
+                <div className="relative aspect-4/3 w-70 overflow-hidden rounded-xl border border-(--border) bg-[#111111] shadow-2xl lg:w-87.5">
                     <div
                         className="service-preview-image absolute inset-0 bg-cover bg-center"
                         style={{
@@ -411,7 +403,7 @@ export default function Services() {
                         }}
                     />
 
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-linear-to-t from-black/70 via-transparent to-transparent" />
 
                     <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
                         <div>

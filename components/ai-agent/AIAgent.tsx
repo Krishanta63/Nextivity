@@ -424,7 +424,7 @@ export default function AIAgent() {
 
                         <div
                             ref={coreRef}
-                            className="relative flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-red-400 to-red-800 shadow-inner"
+                            className="relative flex h-10 w-10 items-center justify-center rounded-full bg-linear-to-br from-red-400 to-red-800 shadow-inner"
                         >
                             <Sparkles
                                 size={21}
@@ -439,10 +439,10 @@ export default function AIAgent() {
             {isOpen && (
                 <div
                     ref={panelRef}
-                    className="fixed bottom-6 right-6 z-50 flex h-[600px] w-[380px] max-h-[calc(100vh-48px)] max-w-[calc(100vw-32px)] flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl"
+                    className="fixed bottom-6 right-6 z-50 flex h-150 w-95 max-h-[calc(100vh-48px)] max-w-[calc(100vw-32px)] flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl"
                 >
                     {/* Header */}
-                    <div className="flex items-center justify-between bg-gradient-to-r from-red-600 to-red-500 px-5 py-4 text-white">
+                    <div className="flex items-center justify-between bg-linear-to-r from-red-600 to-red-500 px-5 py-4 text-white">
                         <div className="flex items-center gap-3">
                             <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20">
                                 <Sparkles size={20} />

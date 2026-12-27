@@ -160,7 +160,7 @@ export default function ScrollGuide() {
       ref={rootRef}
       aria-hidden="true"
       data-theme-lock="dark"
-      className="pointer-events-none invisible fixed inset-x-0 bottom-8 z-[150] mx-auto w-fit opacity-0"
+      className="pointer-events-none invisible fixed inset-x-0 bottom-8 z-150 mx-auto w-fit opacity-0"
     >
       <div className="relative flex items-center gap-4 overflow-hidden rounded-full border border-white/20 bg-[#080808]/90 px-6 py-3.5 shadow-2xl backdrop-blur-xl">
 
@@ -193,7 +193,7 @@ export default function ScrollGuide() {
         {/* Journey progress */}
         <span
           ref={barRef}
-          className="absolute inset-x-0 bottom-0 block h-[2px] origin-left scale-x-0 bg-[#E62929]"
+          className="absolute inset-x-0 bottom-0 block h-0.5 origin-left scale-x-0 bg-[#E62929]"
         />
       </div>
     </div>

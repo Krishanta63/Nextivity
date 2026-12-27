@@ -125,7 +125,6 @@ export default function Navbar() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
 
   const handleNavigation = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -173,7 +172,7 @@ export default function Navbar() {
   };
 
   return (
-    <header ref={container} className="relative z-[100]">
+    <header ref={container} className="relative z-100">
 
       {/* TOP NAVIGATION */}
       <nav className="container-main flex items-center justify-between py-7">
@@ -200,9 +199,9 @@ export default function Navbar() {
             {isOpen ? (
               <X size={15} />
             ) : (
-              <span className="flex flex-col gap-[4px]">
-                <span className="w-4 h-[1px] bg-current" />
-                <span className="w-4 h-[1px] bg-current" />
+              <span className="flex flex-col gap-1">
+                <span className="w-4 h-px bg-current" />
+                <span className="w-4 h-px bg-current" />
               </span>
             )}
           </button>
@@ -213,7 +212,7 @@ export default function Navbar() {
       {/* FULLSCREEN MENU */}
       <div
         ref={overlay}
-        className="menu-overlay fixed inset-0 z-[200] bg-[#080808] text-[#F5F5F5] px-5 md:px-12 py-7 flex flex-col"
+        className="menu-overlay fixed inset-0 z-200 bg-[#080808] text-[#F5F5F5] px-5 md:px-12 py-7 flex flex-col"
         style={{ visibility: "hidden", pointerEvents: "none" }}
         aria-hidden={!isOpen}
       >
@@ -286,7 +285,7 @@ export default function Navbar() {
           </div>
 
           {/* RIGHT INFORMATION */}
-          <div className="hidden md:flex flex-col justify-between self-stretch w-[260px] py-12">
+          <div className="hidden md:flex flex-col justify-between self-stretch w-65 py-12">
 
             <div className="menu-detail">
               <p className="section-label mb-5">

@@ -5,10 +5,8 @@ import { gsap } from "@/lib/gsap";
 import { useGSAP } from "@gsap/react";
 import { ArrowUpRight, MessageCircle, Send, X } from "lucide-react";
 
-/* ------------------------------------------------------------------ */
-/* SETTINGS: edit these                                                */
-/* ------------------------------------------------------------------ */
-// "go" targets → the id of each section on your page
+
+
 const DEST = {
   hero: { id: "hero", label: "Home" },
   work: { id: "work", label: "Our work" },
@@ -18,10 +16,7 @@ const DEST = {
 } as const;
 type DestKey = keyof typeof DEST;
 
-// Which side of the screen the help button and chat sit on.
-// Use "left" if another chat button is already in the bottom-right corner.
-// const SIDE: "left" | "right" = "left";
-// const SIDE_CLASS = SIDE === "left" ? "left-4 md:left-6" : "right-4 md:right-6";
+
 const SIDE_CLASS = "right-4 md:right-6";
 
 const GREETING =
@@ -228,7 +223,7 @@ export default function HelpChat() {
         ref={panelRef}
         role="dialog"
         aria-label="Help chat"
-        className={`invisible fixed bottom-24 ${SIDE_CLASS} z-[90] flex h-[min(72vh,580px)] w-[min(92vw,390px)] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#161616] text-white opacity-0 shadow-2xl`}
+        className={`invisible fixed bottom-24 ${SIDE_CLASS} z-90 flex h-[min(72vh,580px)] w-[min(92vw,390px)] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#161616] text-white opacity-0 shadow-2xl`}
       >
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
           <div>
@@ -241,7 +236,7 @@ export default function HelpChat() {
           <button
             onClick={() => setOpen(false)}
             aria-label="Close chat"
-            className="grid h-9 w-9 place-items-center rounded-full transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E62929]"
+            className="grid h-9 w-9 place-items-center rounded-full transition-colors hover:bg-white/10  focus-visible:outline-2 focus-visible:outline-[#E62929]"
           >
             <X size={18} />
           </button>
@@ -270,7 +265,7 @@ export default function HelpChat() {
               {m.go && (
                 <button
                   onClick={() => goTo(m.go!)}
-                  className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#E62929] px-3.5 py-1.5 text-xs font-semibold text-[#E62929] transition-colors hover:bg-[#E62929] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E62929]"
+                  className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#E62929] px-3.5 py-1.5 text-xs font-semibold text-[#E62929] transition-colors hover:bg-[#E62929] hover:text-white  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E62929]"
                 >
                   Take me to {DEST[m.go].label} <ArrowUpRight size={14} />
                 </button>
@@ -307,7 +302,7 @@ export default function HelpChat() {
                     if (hit) addBot(hit.reply, hit.go);
                   }, 600);
                 }}
-                className="rounded-full border border-white/25 px-3.5 py-1.5 text-xs transition-colors hover:border-[#E62929] hover:bg-[#E62929] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E62929]"
+                className="rounded-full border border-white/25 px-3.5 py-1.5 text-xs transition-colors hover:border-[#E62929] hover:bg-[#E62929] focus-visible:outline  focus-visible:outline-offset-2 focus-visible:outline-[#E62929]"
               >
                 {c}
               </button>
@@ -330,13 +325,13 @@ export default function HelpChat() {
             maxLength={300}
             placeholder="Type your question…"
             aria-label="Type your question"
-            className="h-11 flex-1 rounded-full bg-white/10 px-5 text-sm text-white placeholder:text-[#888888] focus:outline focus:outline-2 focus:outline-[#E62929]"
+            className="h-11 flex-1 rounded-full bg-white/10 px-5 text-sm text-white placeholder:text-[#888888] focus:outline  focus:outline-[#E62929]"
           />
           <button
             type="submit"
             disabled={!input.trim() || busy}
             aria-label="Send"
-            className="grid h-11 w-11 flex-none place-items-center rounded-full bg-[#E62929] transition-opacity disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="grid h-11 w-11 flex-none place-items-center rounded-full bg-[#E62929] transition-opacity disabled:opacity-40  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <Send size={18} />
           </button>
@@ -351,7 +346,7 @@ export default function HelpChat() {
         }}
         aria-label={open ? "Close help chat" : "Open help chat"}
         aria-expanded={open}
-        className={`fixed bottom-5 ${SIDE_CLASS} z-[90] flex h-14 items-center gap-3 rounded-full bg-[#E62929] px-5 text-sm font-semibold text-white shadow-xl transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}
+        className={`fixed bottom-5 ${SIDE_CLASS} z-90 flex h-14 items-center gap-3 rounded-full bg-[#E62929] px-5 text-sm font-semibold text-white shadow-xl transition-transform duration-300 hover:-translate-y-0.5  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}
       >
         {!seen && !open && (
           <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-[#E62929]/60" />

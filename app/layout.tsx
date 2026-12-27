@@ -4,7 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/animations/SmoothScroll";
 import { PageTransitionProvider } from "@/components/animations/PageTransition";
-import AIAgent from "@/components/ai-agent/AIAgent";
+// import AIAgent from "@/components/ai-agent/AIAgent";
 import HelpChat from "@/components/ai-agent/HelpChat";
 const geistSans = Geist({
   variable: "--font-geist-sans",
