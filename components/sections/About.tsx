@@ -7,7 +7,7 @@ import { useGSAP } from "@gsap/react";
 import { ArrowUpRight } from "lucide-react";
 
 
-const PHOTO = "/images/about/chiya.jpg"; // e.g. "/images/about/chiya.jpg"
+const PHOTO = "/images/about/Chiya.jpg"; // e.g. "/images/about/chiya.jpg"
 
 const MARQUEE = ["FIVE FRIENDS", "ONE CUP", "ONE IDEA", "NEXTIVITY"];
 
