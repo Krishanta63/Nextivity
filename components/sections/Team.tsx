@@ -37,7 +37,7 @@ const teamMembers: Member[] = [
     bio: "Turns brand ideas into movement, from logo reveals to full social campaigns.",
     skills: ["After Effects", "Illustrator", "Branding"],
     image: "/images/team/Kirann.jpeg",
-    portfolio: "https://ggursvenom.my.canva.site/kiranportfolio",
+    portfolio: "https://graphic-designer-motion-portfolio.vercel.app/",
     // cv: "/cv/kiran-timsina.pdf",
   },
   {
@@ -57,7 +57,7 @@ const teamMembers: Member[] = [
     bio: "Keeps every project on time and on brief, and designs when the team needs a hand.",
     skills: ["Planning", "Client communication", "Photoshop"],
     image: "/images/team/Ajay.jpeg",
-    portfolio: "https://my-portfoliojay.vercel.app/",
+    portfolio: "https://my-portfolio-ten-pink-68.vercel.app/",
     // cv: "/cv/ajay-gupta.pdf",
   },
   {
@@ -68,6 +68,16 @@ const teamMembers: Member[] = [
     skills: ["Next.js", "GSAP", "Tailwind", "Figma"],
     image: "/images/team/krishanta.jpeg",
     portfolio: "https://krishantaa.vercel.app/",
+    // cv: "/cv/krishanta-shrestha.pdf",
+  },
+  {
+    name: "Aayush Karki",
+    role: "UI / UX Developer",
+    specialty: "UI / UX design",
+    bio: "Designs interfaces in Figma and builds them in code, with animation that feels smooth.",
+    skills: ["Next.js", "GSAP", "Tailwind", "Figma"],
+    image: "/images/team/aayush.jpeg",
+    portfolio: "",
     // cv: "/cv/krishanta-shrestha.pdf",
   },
 ];

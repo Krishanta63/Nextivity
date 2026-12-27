@@ -1,6 +1,7 @@
 
 @import "tailwindcss";
-
+@import "./theme.css";
+@import "./hero.css";
 
 
 :root {

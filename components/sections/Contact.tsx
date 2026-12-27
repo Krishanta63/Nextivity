@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { AtSign, PenLine, type LucideIcon } from "lucide-react";
+import { AtSign, ChevronDown, PenLine, type LucideIcon } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import type { IconType } from "react-icons";
 import ContactForm from "./ContactForm";
@@ -12,13 +12,13 @@ import ContactForm from "./ContactForm";
 gsap.registerPlugin(ScrollTrigger);
 
 /* ------------------------------------------------------------------
-* EDIT THESE
-* ------------------------------------------------------------------ */
-const SENTENCE = ["NEXTIVITY", "say"]; // the words before the card, e.g. ["Jext", "say"]
+ * EDIT THESE
+ * ------------------------------------------------------------------ */
+const SENTENCE = ["NEXTIVITY", "say"]; // the words before the card
 const HELLO = "hello!";
-const WHATSAPP = "https://wa.me/+9779847774304";
+const WHATSAPP = "https://wa.me/9779847774304"; // no "+" in wa.me links
 const EMAIL = "mailto:nextivityhub@gmail.com";
-const PIN_LENGTH = "+=250%"; // scroll distance of the whole effect (bigger = slower)
+const PIN_LENGTH = "+=260%"; // scroll distance of the whole effect (smaller = faster)
 
 type Action = {
   label: string;
@@ -34,7 +34,7 @@ const ACTIONS: Action[] = [
 ];
 
 const actionClass =
-  "hello-action group relative grid h-[68px] w-[68px] place-items-center rounded-full border border-white/20 bg-white/[0.03] text-white/80 transition-all duration-500 hover:border-[#8f98e6] hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
+  "hello-action group relative grid h-[68px] w-[68px] place-items-center rounded-full border border-white/20 bg-white/[0.03] text-white/80 transition-all duration-500 hover:border-[#E62929] hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
 
 export default function Contact() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -55,8 +55,7 @@ export default function Contact() {
         const card = cardRef.current;
         if (!section || !slot || !card) return;
 
-        // Offset from the card's final spot (end of the sentence) to the centre of the screen.
-        // Measured relative to the section, so it stays correct whatever the scroll position is.
+        // Offset from the card's final spot (end of the sentence) to the centre of the screen
         const dx = () => {
           const s = section.getBoundingClientRect();
           const r = slot.getBoundingClientRect();
@@ -81,55 +80,42 @@ export default function Contact() {
             start: "top top",
             end: PIN_LENGTH,
             pin: true,
-            scrub: 1.2,
+            scrub: 0.6,
             anticipatePin: 1,
             invalidateOnRefresh: true,
           },
         });
 
-        // 1) Page darkens to navy; "hello!" appears in the middle and slowly grows
-        tl.fromTo(
-          ".hello-bg",
-          { opacity: 0 },
-          { opacity: 1, duration: 0.5 },
-          0
-        )
-          .fromTo(
-            ".hello-bob",
-            { opacity: 0 },
-            { opacity: 1, duration: 0.4 },
-            0
-          )
+        // 1) The big "hello!" is ALREADY visible when the section scrolls in (no empty black page).
+        //    A short first scroll just grows it a little.
+        tl.fromTo(".hello-bg", { opacity: 0.6 }, { opacity: 1, duration: 0.7 }, 0)
           .fromTo(
             card,
-            { x: dx, y: dy, scale: 0.2, rotation: 14 },
-            { x: dx, y: dy, scale: big, rotation: -6, duration: 1.8, ease: "power1.inOut" },
+            { x: dx, y: dy, scale: () => big() * 0.78, rotation: -10 },
+            { x: dx, y: dy, scale: big, rotation: -6, duration: 0.7, ease: "power1.out" },
             0
           )
-          .to({}, { duration: 0.4 }) // short dwell on the big word
+          .to(".hello-hint", { opacity: 0, duration: 0.25 }, 0.45)
+          .to({}, { duration: 0.15 })
 
           // 2) It travels to the end of the sentence while the sentence writes itself
           .addLabel("travel")
-          .to(
-            card,
-            { x: 0, y: 0, scale: 1, rotation: 5, duration: 1.6, ease: "power3.inOut" },
-            "travel"
-          )
+          .to(card, { x: 0, y: 0, scale: 1, rotation: 5, duration: 1.1, ease: "power3.inOut" }, "travel")
           .fromTo(
             ".hello-char",
             { opacity: 0, y: 30, filter: "blur(8px)" },
-            { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, stagger: 0.08, ease: "power2.out" },
-            "travel+=0.5"
+            { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, stagger: 0.05, ease: "power2.out" },
+            "travel+=0.25"
           )
 
           // 3) The three contact buttons pop in
           .fromTo(
             ".hello-action",
             { opacity: 0, scale: 0.6, y: 24 },
-            { opacity: 1, scale: 1, y: 0, duration: 0.7, stagger: 0.15, ease: "back.out(1.6)" },
-            "travel+=1.8"
+            { opacity: 1, scale: 1, y: 0, duration: 0.5, stagger: 0.1, ease: "back.out(1.6)" },
+            "travel+=1"
           )
-          .to({}, { duration: 0.6 }); // hold before the pin releases
+          .to({}, { duration: 0.35 }); // short hold before the pin releases
       });
 
       return () => mm.revert();
@@ -141,8 +127,8 @@ export default function Contact() {
   function scrollToForm() {
     const el = document.getElementById("contact-form");
     if (!el) return;
-    const lenis = (window as unknown as { lenis?: { scrollTo: (t: HTMLElement) => void } }).lenis;
-    if (lenis) {
+    const lenis = (window as unknown as { lenis?: { scrollTo?: (t: HTMLElement) => void } }).lenis;
+    if (typeof lenis?.scrollTo === "function") {
       lenis.scrollTo(el);
     } else {
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -180,30 +166,37 @@ export default function Contact() {
       <section
         ref={sectionRef}
         id="contact"
-        className="relative h-svh overflow-hidden bg-[#101010] text-white"
+        data-theme-lock="dark"
+        className="relative h-svh overflow-hidden bg-[#080808] text-[#f5f5f5]"
       >
         <style>{`
-            .hg { background: linear-gradient(90deg,#f47b2a,#c47a9a 55%,#6f7be8); -webkit-background-clip: text; background-clip: text; color: transparent; }
-            @keyframes hello-bob { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-8px) rotate(1.2deg); } }
-            .hello-bob { animation: hello-bob 4.5s ease-in-out infinite; }
-            @media (prefers-reduced-motion: reduce) { .hello-bob { animation: none; } }
-          `}</style>
+          .hg { background: linear-gradient(90deg,#E62929,#ff6b5e 60%,#f5f5f5); -webkit-background-clip: text; background-clip: text; color: transparent; }
+          @keyframes hello-bob { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-8px) rotate(1.2deg); } }
+          .hello-bob { animation: hello-bob 4.5s ease-in-out infinite; }
+          @media (prefers-reduced-motion: reduce) { .hello-bob { animation: none; } }
+        `}</style>
 
-        {/* Navy backdrop that fades in from the previous section's dark */}
+        {/* Dark-red backdrop (already half visible when the section arrives) */}
         <div
           className="hello-bg pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse at 50% 35%, #12275a 0%, #0b1a3f 40%, #070d22 75%, #04060f 100%)",
+              "radial-gradient(ellipse at 50% 35%, #4a0f0f 0%, #2a0a0a 40%, #130606 72%, #080808 100%)",
           }}
           aria-hidden
         />
 
+        {/* Label so visitors know right away what this part is */}
+        <p className="absolute left-1/2 top-[9vh] z-10 flex -translate-x-1/2 items-center gap-3 text-sm text-white/70">
+          <span className="h-2 w-2 rounded-full bg-[#E62929]" />
+          Contact us
+        </p>
+
         <div className="relative z-10 flex h-full flex-col items-center px-6 pt-[17vh] text-center md:px-10">
           <h2
             aria-label={`${SENTENCE.join(" ")} ${HELLO}`}
-            className="flex flex-wrap items-center justify-center gap-x-[0.28em] text-[clamp(2.25rem,7.4vw,7rem)] font-light leading-[1.15] text-[#e6e9f2]"
-            style={{ textShadow: "0 0 24px rgba(190,205,255,0.35)" }}
+            className="flex flex-wrap items-center justify-center gap-x-[0.28em] text-[clamp(2.25rem,7.4vw,7rem)] font-light leading-[1.15] text-[#f5f5f5]"
+            style={{ textShadow: "0 0 24px rgba(230,41,41,0.35)" }}
           >
             {SENTENCE.map((word) => (
               <span key={word} aria-hidden className="inline-block whitespace-nowrap">
@@ -259,6 +252,12 @@ export default function Contact() {
               );
             })}
           </div>
+        </div>
+
+        {/* Scroll hint: disappears as soon as you start scrolling */}
+        <div className="hello-hint absolute inset-x-0 bottom-8 z-10 flex flex-col items-center gap-1 text-xs text-white/55">
+          Scroll to say hi
+          <ChevronDown size={16} className="animate-bounce" />
         </div>
       </section>
 

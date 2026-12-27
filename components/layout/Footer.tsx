@@ -153,21 +153,21 @@ useGSAP(
           <div className="footer-column footer-reveal">
             <p className="footer-column-title">CONNECT</p>
 
-            <a href="https://www.instagram.com/" target="_blank">
+            <a href="https://www.instagram.com/nex.tivity?fqnt=cXIwYXdpOHdodXE2" target="_blank">
               Instagram <ArrowUpRight size={14} />
             </a>
 
-            <a href="https://www.linkedin.com/" target="_blank">
-              LinkedIn <ArrowUpRight size={14} />
+            <a href="https://www.facebook.com/share/18kkP3rtdP/?mibextid=wwXIfr" target="_blank">
+              Facebook <ArrowUpRight size={14} />
             </a>
 
-            <a href="https://www.behance.net/" target="_blank">
-              Behance <ArrowUpRight size={14} />
+            <a href="https://www.tiktok.com/@nextivity?_r=1&_t=ZS-9CTGpCH7DBI" target="_blank">
+              Tiktok <ArrowUpRight size={14} />
             </a>
 
-            <a href="https://dribbble.com/" target="_blank">
+            {/* <a href="https://dribbble.com/" target="_blank">
               Dribbble <ArrowUpRight size={14} />
-            </a>
+            </a> */}
           </div>
 
           <div className="footer-column footer-reveal">
